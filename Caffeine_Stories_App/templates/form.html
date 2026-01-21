@@ -1,0 +1,14 @@
+<h3>{{ table }} Form</h3>
+
+<form method="post">
+{% for col in columns %}
+  <label>{{ col }}</label><br>
+  <input name="{{ col }}"
+         value="{{ row[col] if row else '' }}"
+         {% if loop.index == 1 and row %}readonly{% endif %}>
+  <br><br>
+{% endfor %}
+<button type="submit">Save</button>
+</form>
+
+<a href="/?table={{ table }}">⬅ Back</a>

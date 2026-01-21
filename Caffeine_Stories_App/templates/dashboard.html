@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Caffeine Stories Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>Caffeine Stories – Admin Dashboard</h1>
+
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="panel">
+    <h3>Tables</h3>
+    {% for t in tables %}
+      <a href="/?table={{ t }}">{{ t }}</a><br>
+    {% endfor %}
+  </div>
+
+  <!-- CENTER -->
+  <div class="panel large">
+    <h3>{{ table }}</h3>
+    <a href="/add/{{ table }}">➕ Add</a>
+
+    <table>
+      <tr>
+        {% for col in columns %}<th>{{ col }}</th>{% endfor %}
+        <th>Action</th>
+      </tr>
+      {% for row in rows %}
+      <tr>
+        {% for col in columns %}<td>{{ row[col] }}</td>{% endfor %}
+        <td>
+          <a href="/edit/{{ table }}/{{ row[pk_col] }}">✏️</a>
+          <a href="/delete/{{ table }}/{{ row[pk_col] }}"
+             onclick="return confirm('Delete record?')">❌</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="panel">
+    <h3>Analytics</h3>
+
+    <form method="get">
+      <select name="analysis">
+        <option value="">-- Select --</option>
+        <option value="total_revenue">Total Revenue</option>
+        <option value="daily_sales">Daily Sales</option>
+        <option value="monthly_revenue">Monthly Revenue</option>
+        <option value="top_items">Top Items</option>
+        <option value="category_revenue">Category Revenue</option>
+        <option value="customer_ltv">Customer LTV</option>
+        <option value="employee_sales">Employee Sales</option>
+        <option value="profit_analysis">Profit</option>
+        <option value="inventory_alert">Inventory Alert</option>
+        <option value="payment_method">Payment Method</option>
+      </select>
+      <button type="submit">View</button>
+    </form>
+
+    {% if analytics_result %}
+    <table>
+      <tr>
+        {% for col in analytics_columns %}<th>{{ col }}</th>{% endfor %}
+      </tr>
+      {% for row in analytics_result %}
+      <tr>
+        {% for col in analytics_columns %}<td>{{ row[col] }}</td>{% endfor %}
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+  </div>
+
+</div>
+
+</body>
+</html>

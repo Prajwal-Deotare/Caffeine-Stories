@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Analytics</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Analytics Dashboard</h2>
+
+<form method="get" action="/analytics">
+  <label>Select Analysis:</label>
+  <select name="type" required>
+    <option value="">-- Select --</option>
+    <option value="total_revenue">Total Revenue</option>
+    <option value="daily_sales">Daily Sales Performance</option>
+    <option value="monthly_revenue">Monthly Revenue Trend</option>
+    <option value="top_items">Top 5 Best-Selling Items</option>
+    <option value="category_revenue">Category-Wise Revenue</option>
+    <option value="customer_ltv">Customer Lifetime Value</option>
+    <option value="employee_sales">Employee Sales Performance</option>
+    <option value="profit_analysis">Profit Analysis</option>
+    <option value="inventory_alert">Inventory Reorder Alert</option>
+    <option value="payment_method">Payment Method Analysis</option>
+  </select>
+
+  <button type="submit">View</button>
+</form>
+
+<hr>
+
+{% if result %}
+<table>
+  <tr>
+    {% for col in columns %}
+      <th>{{ col }}</th>
+    {% endfor %}
+  </tr>
+
+  {% for row in result %}
+  <tr>
+    {% for col in columns %}
+      <td>{{ row[col] }}</td>
+    {% endfor %}
+  </tr>
+  {% endfor %}
+</table>
+{% elif analysis_key %}
+<p>No data found.</p>
+{% endif %}
+
+<br>
+<a href="/">⬅ Back to Dashboard</a>
+
+</body>
+</html>

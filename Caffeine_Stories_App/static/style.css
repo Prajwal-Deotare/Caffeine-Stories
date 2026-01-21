@@ -1,0 +1,180 @@
+/* -------- GLOBAL -------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+h1 {
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(90deg, #3f87a6, #5fc3e4);
+  color: white;
+  font-weight: 600;
+}
+
+/* -------- LAYOUT -------- */
+.container {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+}
+
+/* -------- PANELS -------- */
+.panel {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  height: fit-content;
+}
+
+.panel h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #3f87a6;
+  font-size: 18px;
+  border-bottom: 2px solid #eef2f5;
+  padding-bottom: 6px;
+}
+
+/* Panel sizes */
+.panel {
+  width: 22%;
+}
+
+.panel.large {
+  width: 46%;
+}
+
+/* -------- TABLE LIST -------- */
+.panel a {
+  display: block;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  text-decoration: none;
+  color: #444;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.panel a:hover {
+  background: #e8f3f8;
+  color: #3f87a6;
+  font-weight: 500;
+}
+
+/* -------- DATA TABLE -------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+th {
+  background: #f0f5f8;
+  color: #444;
+  text-align: left;
+  padding: 10px;
+  border-bottom: 2px solid #dde6ee;
+}
+
+td {
+  padding: 9px;
+  border-bottom: 1px solid #eef2f5;
+}
+
+tr:hover {
+  background: #f8fbfd;
+}
+
+/* -------- ACTION ICONS -------- */
+td a {
+  margin-right: 8px;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+td a:hover {
+  opacity: 0.7;
+}
+
+/* -------- BUTTONS -------- */
+button {
+  padding: 8px 14px;
+  background: linear-gradient(90deg, #5fc3e4, #3f87a6);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* -------- SELECT DROPDOWN -------- */
+select {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+/* -------- ADD BUTTON -------- */
+.panel.large > a {
+  display: inline-block;
+  margin-bottom: 10px;
+  background: #e8f3f8;
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: #3f87a6;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.panel.large > a:hover {
+  background: #d6ebf4;
+}
+
+/* -------- ANALYTICS TABLE -------- */
+.panel table {
+  margin-top: 12px;
+}
+
+/* -------- FORMS -------- */
+form {
+  margin-top: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 7px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+/* -------- RESPONSIVE -------- */
+@media (max-width: 1000px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .panel,
+  .panel.large {
+    width: 100%;
+  }
+}
